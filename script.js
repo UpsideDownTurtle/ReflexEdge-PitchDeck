@@ -27,7 +27,13 @@
             if (slide) slides.push(slide);
         }
         
-        showSlide(1);
+        // Hide all slides, then show first
+        slides.forEach(s => {
+            s.classList.remove('active', 'prev');
+            s.style.cssText = '';
+        });
+        slides[0].classList.add('active');
+        updateUI();
         bindEvents();
         
         // Hide keyboard hint after first interaction
@@ -37,17 +43,10 @@
     }
 
     function bindEvents() {
-        // Keyboard navigation
         document.addEventListener('keydown', handleKeydown);
-        
-        // Touch support
         document.addEventListener('touchstart', handleTouchStart, { passive: true });
         document.addEventListener('touchend', handleTouchEnd, { passive: true });
-        
-        // Click on sides for navigation
         document.addEventListener('click', handleClick);
-        
-        // Mouse wheel
         document.addEventListener('wheel', handleWheel, { passive: false });
     }
 
@@ -81,7 +80,6 @@
                 break;
         }
         
-        // Number keys for direct slide access
         const num = parseInt(e.key);
         if (num >= 1 && num <= 9) {
             goToSlide(num);
@@ -102,12 +100,9 @@
     }
 
     function handleClick(e) {
-        // Don't navigate if clicking on interactive elements
         if (e.target.closest('.nav-btn, .nav-controls, a, button')) return;
-        
         const x = e.clientX;
         const w = window.innerWidth;
-        
         if (x > w * 0.75) nextSlide();
         else if (x < w * 0.25) prevSlide();
     }
@@ -116,11 +111,7 @@
     function handleWheel(e) {
         e.preventDefault();
         if (wheelTimeout) return;
-        
-        wheelTimeout = setTimeout(() => {
-            wheelTimeout = null;
-        }, 800);
-        
+        wheelTimeout = setTimeout(() => { wheelTimeout = null; }, 800);
         if (e.deltaY > 0) nextSlide();
         else if (e.deltaY < 0) prevSlide();
     }
@@ -149,63 +140,65 @@
         const oldSlide = slides[currentSlide - 1];
         const newSlide = slides[n - 1];
         const goingForward = n > currentSlide;
-        
-        // Animate out current slide
-        if (oldSlide) {
-            oldSlide.classList.remove('active');
-            oldSlide.classList.add(goingForward ? 'prev' : '');
-            setTimeout(() => {
-                oldSlide.classList.remove('prev');
-            }, 500);
-        }
-        
-        // Prepare new slide
-        if (newSlide) {
-            // Reset position
-            newSlide.style.transition = 'none';
-            newSlide.style.transform = goingForward ? 'translateX(60px)' : 'translateX(-60px)';
-            newSlide.style.opacity = '0';
-            
-            // Force reflow
-            newSlide.offsetHeight;
-            
-            // Animate in
-            newSlide.style.transition = '';
-            newSlide.classList.add('active');
-            newSlide.style.transform = '';
-            newSlide.style.opacity = '';
-        }
-        
-        currentSlide = n;
-        updateUI();
-        
-        setTimeout(() => {
-            isTransitioning = false;
-        }, 500);
-    }
 
-    function showSlide(n) {
-        slides.forEach(s => {
-            s.classList.remove('active', 'prev');
+        // 1) Immediately strip all inline styles and classes from both slides
+        oldSlide.style.cssText = '';
+        newSlide.style.cssText = '';
+        oldSlide.classList.remove('active', 'prev');
+        newSlide.classList.remove('active', 'prev');
+
+        // 2) Position the old slide to exit: disable transition, set exit position
+        oldSlide.style.transition = 'none';
+        oldSlide.style.opacity = '1';
+        oldSlide.style.transform = 'translateX(0)';
+        oldSlide.style.pointerEvents = 'none';
+
+        // 3) Position the new slide offscreen: disable transition, set entry position
+        newSlide.style.transition = 'none';
+        newSlide.style.opacity = '0';
+        newSlide.style.transform = goingForward ? 'translateX(60px)' : 'translateX(-60px)';
+        newSlide.style.pointerEvents = 'none';
+
+        // Force a synchronous layout so the browser registers the positions
+        void newSlide.offsetWidth;
+        void oldSlide.offsetWidth;
+
+        // 4) On next frame, animate both slides
+        requestAnimationFrame(() => {
+            // Re-enable transitions
+            const transition = 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+            oldSlide.style.transition = transition;
+            newSlide.style.transition = transition;
+
+            // Animate old slide out
+            oldSlide.style.opacity = '0';
+            oldSlide.style.transform = goingForward ? 'translateX(-60px)' : 'translateX(60px)';
+
+            // Animate new slide in
+            newSlide.style.opacity = '1';
+            newSlide.style.transform = 'translateX(0)';
+            newSlide.style.pointerEvents = 'all';
         });
-        
-        if (slides[n - 1]) {
-            slides[n - 1].classList.add('active');
-        }
-        
+
+        // 5) After transition ends, clean up inline styles and set class
+        setTimeout(() => {
+            oldSlide.style.cssText = '';
+            oldSlide.classList.remove('active', 'prev');
+
+            newSlide.style.cssText = '';
+            newSlide.classList.add('active');
+
+            isTransitioning = false;
+        }, 550);
+
         currentSlide = n;
         updateUI();
     }
 
     function updateUI() {
-        // Progress bar
         const progress = (currentSlide / totalSlides) * 100;
         if (progressBar) progressBar.style.width = `${progress}%`;
-        
-        // Counter
         if (slideCounter) slideCounter.textContent = `${currentSlide} / ${totalSlides}`;
-        
-        // Button states
         if (prevBtn) prevBtn.style.opacity = currentSlide === 1 ? '0.3' : '1';
         if (nextBtn) nextBtn.style.opacity = currentSlide === totalSlides ? '0.3' : '1';
     }
@@ -218,7 +211,6 @@
         }
     }
 
-    // Init on DOM ready
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
     } else {
