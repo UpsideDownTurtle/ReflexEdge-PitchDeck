@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReflexEdge — The Reflex Layer for Physical AI</title>
+    <meta name="description" content="ReflexEdge: Neuromorphic sensing + spiking neural networks packaged as a certifiable brainstem module for robots. Sub-millisecond reflexes. Milliwatt power.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation -->
+    <nav class="slide-nav" id="slideNav">
+        <div class="nav-left">
+            <span class="nav-logo">⚡ ReflexEdge</span>
+            <span class="nav-divider">|</span>
+            <span class="nav-event">Stanford Physical AI Summit 2026</span>
+        </div>
+        <div class="nav-right">
+            <span class="slide-counter" id="slideCounter">1 / 14</span>
+            <div class="nav-controls">
+                <button class="nav-btn" id="prevBtn" onclick="prevSlide()">‹</button>
+                <button class="nav-btn" id="nextBtn" onclick="nextSlide()">›</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Slide Container -->
+    <div class="slides-container" id="slidesContainer">
+
+        <!-- SLIDE 1: Title -->
+        <section class="slide slide-title" id="slide-1">
+            <div class="slide-bg-pattern"></div>
+            <div class="title-content">
+                <div class="title-badge animate-in">STANFORD ROBOTICS × PHYSICAL AI SUMMIT · JULY 26, 2026</div>
+                <h1 class="title-main animate-in delay-1">
+                    <span class="title-accent">Reflex</span>Edge
+                </h1>
+                <p class="title-tagline animate-in delay-2">The Brainstem for Physical AI</p>
+                <p class="title-sub animate-in delay-3">Neuromorphic reflexes that let robots flinch in <span class="highlight">&lt;1 ms</span> at <span class="highlight">&lt;500 mW</span></p>
+                <div class="title-founders animate-in delay-4">
+                    <div class="founder-pill">
+                        <span class="founder-label">Founded by</span>
+                        <span class="founder-name">Ajay Bodla</span>
+                        <span class="founder-sep">&</span>
+                        <span class="founder-name">Sahil Sandasani</span>
+                    </div>
+                </div>
+                <div class="title-hero-image animate-in delay-3">
+                    <img src="hero.jpg" alt="ReflexEdge neuromorphic perception">
+                </div>
+            </div>
+            <div class="title-metrics animate-in delay-4">
+                <div class="metric-card">
+                    <span class="metric-value">&lt;1 ms</span>
+                    <span class="metric-label">Sensor-to-stop</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">&lt;500 mW</span>
+                    <span class="metric-label">Active power</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">120 dB</span>
+                    <span class="metric-label">Dynamic range</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">PL d</span>
+                    <span class="metric-label">Safety cert. path</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: The Problem -->
+        <section class="slide slide-problem" id="slide-2">
+            <div class="slide-label">THE PROBLEM</div>
+            <h2 class="slide-heading">Robots have big brains.<br>They have <span class="highlight-red">no brainstem.</span></h2>
+            <div class="problem-grid">
+                <div class="problem-card animate-in">
+                    <div class="problem-icon">⏱</div>
+                    <h3>The Latency Gap</h3>
+                    <div class="problem-compare">
+                        <div class="compare-bad">
+                            <span class="compare-value">30–100+ ms</span>
+                            <span class="compare-label">Frame-camera pipeline</span>
+                        </div>
+                        <div class="compare-arrow">→</div>
+                        <div class="compare-good">
+                            <span class="compare-value">&lt;1 ms</span>
+                            <span class="compare-label">Event-camera reflex</span>
+                        </div>
+                    </div>
+                    <p>A 60 mph object travels <strong>90 cm</strong> between frames. That's the difference between a flinch and an incident report.</p>
+                </div>
+                <div class="problem-card animate-in delay-1">
+                    <div class="problem-icon">🔋</div>
+                    <h3>The Power Crisis</h3>
+                    <div class="problem-compare">
+                        <div class="compare-bad">
+                            <span class="compare-value">40–130 W</span>
+                            <span class="compare-label">Jetson Thor (always-on)</span>
+                        </div>
+                        <div class="compare-arrow">→</div>
+                        <div class="compare-good">
+                            <span class="compare-value">&lt;10 mW</span>
+                            <span class="compare-label">Event standby</span>
+                        </div>
+                    </div>
+                    <p>Humanoids get <strong>1.5–5 hrs</strong> per charge. Digit works <strong>30-min intervals</strong> at Amazon. Compute is the tax on every joule.</p>
+                </div>
+                <div class="problem-card animate-in delay-2">
+                    <div class="problem-icon">🐌</div>
+                    <h3>The Slowdown Tax</h3>
+                    <div class="problem-compare">
+                        <div class="compare-bad">
+                            <span class="compare-value">Speed-capped</span>
+                            <span class="compare-label">Proximity-zone safety</span>
+                        </div>
+                        <div class="compare-arrow">→</div>
+                        <div class="compare-good">
+                            <span class="compare-value">Full speed</span>
+                            <span class="compare-label">Pre-contact reflex</span>
+                        </div>
+                    </div>
+                    <p>Safety scanners halt cobots whenever <em>anyone</em> walks past. AIRSKIN proves up to <strong>6× speed recovery</strong> with better sensing.</p>
+                </div>
+            </div>
+            <div class="problem-root-cause animate-in delay-3">
+                <p>💡 <strong>One root cause:</strong> perception that samples on a clock instead of reacting to change. The fix is architectural, not incremental.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: The Insight -->
+        <section class="slide slide-insight" id="slide-3">
+            <div class="slide-label">THE INSIGHT</div>
+            <h2 class="slide-heading">Your robot has a cortex.<br>We sell the <span class="highlight-cyan">brainstem.</span></h2>
+            <div class="insight-stack">
+                <div class="stack-layer stack-system2 animate-in">
+                    <div class="layer-tag">SYSTEM 2</div>
+                    <div class="layer-content">
+                        <h3>The Cortex</h3>
+                        <p>VLA / Foundation Models</p>
+                    </div>
+                    <div class="layer-stats">
+                        <span>~1–10 Hz</span>
+                        <span>40–130 W</span>
+                        <span>Deliberative</span>
+                    </div>
+                </div>
+                <div class="stack-layer stack-system1 animate-in delay-1">
+                    <div class="layer-tag">SYSTEM 1</div>
+                    <div class="layer-content">
+                        <h3>The Controller</h3>
+                        <p>Reactive policies, MPC</p>
+                    </div>
+                    <div class="layer-stats">
+                        <span>100–1,000 Hz</span>
+                        <span>5–20 W</span>
+                        <span>Reactive</span>
+                    </div>
+                </div>
+                <div class="stack-layer stack-system0 animate-in delay-2">
+                    <div class="layer-tag glow">SYSTEM 0 — ReflexEdge</div>
+                    <div class="layer-content">
+                        <h3>The Brainstem</h3>
+                        <p>Neuromorphic reflex layer</p>
+                    </div>
+                    <div class="layer-stats">
+                        <span>10,000–1M Hz</span>
+                        <span>&lt;0.5 W</span>
+                        <span>Certifiable</span>
+                    </div>
+                </div>
+            </div>
+            <p class="insight-punchline animate-in delay-3">10–100× faster · 100–1,000× lower power · the <em>only</em> layer a safety assessor can fully inspect</p>
+        </section>
+
+        <!-- SLIDE 4: The Product -->
+        <section class="slide slide-product" id="slide-4">
+            <div class="slide-label">THE PRODUCT</div>
+            <h2 class="slide-heading">One module. Four functions.<br>Three ways to buy.</h2>
+            <div class="product-layout">
+                <div class="product-image-wrap animate-in">
+                    <img src="product.jpg" alt="ReflexEdge module" class="product-img">
+                    <div class="product-specs-overlay">
+                        <span>Palm-sized</span>
+                        <span>$400–900 ASP</span>
+                        <span>OSSD/STO output</span>
+                    </div>
+                </div>
+                <div class="product-functions">
+                    <div class="func-card animate-in delay-1">
+                        <div class="func-icon">🛡️</div>
+                        <h3>SafeStop</h3>
+                        <p>Sub-ms intrusion detection & collision-imminent reflex. Pre-contact protection at speeds contact-based skins can't allow.</p>
+                    </div>
+                    <div class="func-card animate-in delay-2">
+                        <div class="func-icon">💤</div>
+                        <h3>WakeSense</h3>
+                        <p>Milliwatt always-on monitoring while GPU sleeps. Wakes the host on task-relevant motion. The humanoid battery story.</p>
+                    </div>
+                    <div class="func-card animate-in delay-3">
+                        <div class="func-icon">🎯</div>
+                        <h3>FastTrack</h3>
+                        <p>µs-resolution object tracking for catching, conveyor picking at 3–5 m/s, and thrown-object response.</p>
+                    </div>
+                    <div class="func-card animate-in delay-4">
+                        <div class="func-icon">✋</div>
+                        <h3>SlipSense</h3>
+                        <p>Event-based grip monitoring. Firm grasp = zero events. Slip = instant detection. Orders of magnitude faster than force-torque.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Architecture -->
+        <section class="slide slide-arch" id="slide-5">
+            <div class="slide-label">ARCHITECTURE</div>
+            <h2 class="slide-heading">Two-lane design: <span class="highlight-cyan">intelligent</span> and <span class="highlight-green">certifiable</span></h2>
+            <div class="arch-flow">
+                <div class="arch-block animate-in">
+                    <div class="arch-icon">📷</div>
+                    <h3>Event Sensor(s)</h3>
+                    <p>1–4× Prophesee GenX320 / Sony IMX636</p>
+                    <div class="arch-specs">µs timestamps · 120 dB · µW–mW</div>
+                </div>
+                <div class="arch-arrow animate-in delay-1">→</div>
+                <div class="arch-block animate-in delay-1">
+                    <div class="arch-icon">🧠</div>
+                    <h3>Neuromorphic SoC</h3>
+                    <p>SNN on SynSense Speck-class</p>
+                    <div class="arch-specs">Sparse inference · mW power</div>
+                </div>
+                <div class="arch-arrow animate-in delay-2">→</div>
+                <div class="arch-block arch-safety animate-in delay-2">
+                    <div class="arch-icon">🔒</div>
+                    <h3>Safety MCU</h3>
+                    <p>Dual-channel deterministic logic</p>
+                    <div class="arch-specs">Watchdogs · self-test · certifiable</div>
+                </div>
+                <div class="arch-arrow animate-in delay-3">→</div>
+                <div class="arch-block animate-in delay-3">
+                    <div class="arch-icon">🤖</div>
+                    <h3>Robot Interface</h3>
+                    <p>OSSD/STO · EtherCAT · ROS 2</p>
+                    <div class="arch-specs">Drop-in SICK-scanner socket</div>
+                </div>
+            </div>
+            <div class="arch-lanes animate-in delay-4">
+                <div class="lane lane-reflex">
+                    <h4>⚡ Reflex Lane (Certified)</h4>
+                    <p>Simple deterministic logic → safe output. Inspectable. The assessor certifies <em>this</em> lane.</p>
+                </div>
+                <div class="lane lane-smart">
+                    <h4>🧠 Smart Lane (Value-add)</h4>
+                    <p>SNN tracking, classification, wake decisions, telemetry. Adds intelligence <em>outside</em> the certified path.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Technology -->
+        <section class="slide slide-tech" id="slide-6">
+            <div class="slide-label">THE SCIENCE IS PUBLISHED</div>
+            <h2 class="slide-heading">Not new science — <span class="highlight-cyan">new packaging</span></h2>
+            <div class="tech-image-wrap animate-in">
+                <img src="comparison.jpg" alt="Frame vs Event camera comparison" class="tech-comparison-img">
+            </div>
+            <div class="evidence-grid">
+                <div class="evidence-card animate-in delay-1">
+                    <div class="evidence-source">Science Robotics, 2020</div>
+                    <h3>3.5 ms dodge</h3>
+                    <p>Quadrotor dodges thrown objects with event-camera perception. Our SafeStop is the <em>simpler</em> version.</p>
+                </div>
+                <div class="evidence-card animate-in delay-2">
+                    <div class="evidence-source">arXiv, 2025–26</div>
+                    <h3>Table-tennis tracking</h3>
+                    <p>1,000-rally dataset, real-time ball-state estimation. Sustained µs tracking through occlusion and spin.</p>
+                </div>
+                <div class="evidence-card animate-in delay-3">
+                    <div class="evidence-source">Published effect</div>
+                    <h3>Slip detection</h3>
+                    <p>Firm grasp = no events. Slip = instant events. SlipSense is a packaging exercise, not research.</p>
+                </div>
+                <div class="evidence-card animate-in delay-4">
+                    <div class="evidence-source">Multiple, 2024–26</div>
+                    <h3>SNN deployment</h3>
+                    <p>Surrogate-gradient training, 8-bit quantization, end-to-end PyTorch-to-milliwatt inference. The toolchain is ready.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Market -->
+        <section class="slide slide-market" id="slide-7">
+            <div class="slide-label">MARKET</div>
+            <h2 class="slide-heading">A layered TAM — the bottom layer <span class="highlight-cyan">is buying now</span></h2>
+            <div class="market-pyramid">
+                <div class="market-layer market-l4 animate-in">
+                    <div class="layer-left">
+                        <h3>Adjacent: Drones, AMRs, Defense</h3>
+                        <p>Event-camera market: ~$200M–$5B+ · Neuromorphic: $2.2B → $5–20B by 2030</p>
+                    </div>
+                    <div class="layer-right">Devkits + NRE</div>
+                </div>
+                <div class="market-layer market-l3 animate-in delay-1">
+                    <div class="layer-left">
+                        <h3>Humanoids & Mobile Manipulators (2027+)</h3>
+                        <p>38K–250K+ units/yr by 2030 · One design win at 20K units = $4–12M/yr recurring</p>
+                    </div>
+                    <div class="layer-right">$200–600/unit</div>
+                </div>
+                <div class="market-layer market-l2 animate-in delay-2">
+                    <div class="layer-left">
+                        <h3>Collaborative & Industrial Robot Cells</h3>
+                        <p>$2.3–3.7B (2026) → $12.6–17.2B by 2033 · ~18–30% CAGR</p>
+                    </div>
+                    <div class="layer-right">$600/module</div>
+                </div>
+                <div class="market-layer market-l1 animate-in delay-3">
+                    <div class="layer-left">
+                        <h3>Machine-Safety Sensing ← <em>buying today</em></h3>
+                        <p>Safety scanners: $311M → $414M · SICK, Omron, Keyence hold ~53% share</p>
+                    </div>
+                    <div class="layer-right">OSSD drop-in</div>
+                </div>
+            </div>
+            <div class="market-footer animate-in delay-4">
+                <div class="market-callout">
+                    <strong>Year 5 base case (no humanoid home-run assumed):</strong> ~$10M ARR · ~55% gross margin · No single-customer dependence
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Competition -->
+        <section class="slide slide-competition" id="slide-8">
+            <div class="slide-label">COMPETITIVE LANDSCAPE</div>
+            <h2 class="slide-heading">Everyone builds pieces.<br><span class="highlight-cyan">Nobody ships the reflex.</span></h2>
+            <div class="comp-table-wrap animate-in">
+                <table class="comp-table">
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>What they sell</th>
+                            <th>The gap</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>SynSense</strong> ($27.7M)</td>
+                            <td>Neuromorphic SoCs (Speck)</td>
+                            <td>Horizontal silicon → automotive/BMW · No robot subsystem</td>
+                        </tr>
+                        <tr>
+                            <td><strong>BrainChip</strong> ($25M)</td>
+                            <td>Akida edge-AI chips</td>
+                            <td>Defense/IoT/consumer horizontally · No safety certification</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Innatera</strong> ($21M+)</td>
+                            <td>Pulsar SNN SoC</td>
+                            <td>Sensor-edge chip play · No robot integration</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Prophesee</strong></td>
+                            <td>Event-camera sensors</td>
+                            <td>Sensor vendor, not systems · Our supplier</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SICK / Omron</strong></td>
+                            <td>Safety laser scanners</td>
+                            <td>Proximity zones with built-in slowdown tax · No pre-contact</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AIRSKIN</strong></td>
+                            <td>Retrofit safety skins</td>
+                            <td>Reacts <em>after</em> contact (9 ms touch) · Proves the category for us</td>
+                        </tr>
+                        <tr class="comp-us">
+                            <td><strong>⚡ ReflexEdge</strong></td>
+                            <td>Certifiable reflex module</td>
+                            <td class="comp-win">Pre-contact · &lt;1 ms · Milliwatt · Certifiable · Drop-in</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: Moat -->
+        <section class="slide slide-moat" id="slide-9">
+            <div class="slide-label">DEFENSIBILITY</div>
+            <h2 class="slide-heading">Three compounding moats</h2>
+            <div class="moat-cards">
+                <div class="moat-card animate-in">
+                    <div class="moat-number">1</div>
+                    <h3>Scarce Talent</h3>
+                    <p>The population fluent in <em>both</em> spiking neural networks and safety-rated embedded systems is measured in the <strong>hundreds worldwide</strong>. We are two of them.</p>
+                </div>
+                <div class="moat-card animate-in delay-1">
+                    <div class="moat-number">2</div>
+                    <h3>Certification Wall</h3>
+                    <p>ISO 13849 PL d / IEC 61508 SIL 2 certification is a <strong>multi-year, multi-million-dollar</strong> barrier. ISO 10218:2025 just made functional safety explicit. EU Machinery Regulation lands <strong>Jan 2027</strong>.</p>
+                </div>
+                <div class="moat-card animate-in delay-2">
+                    <div class="moat-number">3</div>
+                    <h3>Design-Win Lock-in</h3>
+                    <p>Safety components, once certified into a platform, are <strong>effectively never swapped</strong>. Every design win becomes annuity revenue the customer can't leave.</p>
+                </div>
+            </div>
+            <div class="moat-flywheel animate-in delay-3">
+                <p>🔄 <strong>The flywheel:</strong> More design wins → more deployment data → better SNN models → faster certification of next variant → more design wins</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: Business Model -->
+        <section class="slide slide-business" id="slide-10">
+            <div class="slide-label">BUSINESS MODEL</div>
+            <h2 class="slide-heading">Component economics with a <span class="highlight-cyan">services bridge</span></h2>
+            <div class="biz-model-grid">
+                <div class="biz-tier animate-in">
+                    <div class="biz-tier-label">NOW</div>
+                    <h3>Tier 1: DevKit</h3>
+                    <div class="biz-price">$3–6K</div>
+                    <p>Sensor + processor + safety breakout + ROS 2 drivers + datasets</p>
+                    <div class="biz-buyers">Labs · OEM R&D · Defense primes</div>
+                </div>
+                <div class="biz-tier animate-in delay-1">
+                    <div class="biz-tier-label">MONTHS 18–36</div>
+                    <h3>Tier 2: Production Module</h3>
+                    <div class="biz-price">$400–900 ASP</div>
+                    <p>Certified reflex module + config tooling + safety-case documentation</p>
+                    <div class="biz-buyers">OEMs · Integrators</div>
+                    <div class="biz-margin">50–60% gross margin target</div>
+                </div>
+                <div class="biz-tier animate-in delay-2">
+                    <div class="biz-tier-label">MONTHS 24+</div>
+                    <h3>Tier 3: Licensed IP</h3>
+                    <div class="biz-price">Per-unit royalty</div>
+                    <p>Reference design + SNN models + safety-case templates</p>
+                    <div class="biz-buyers">Humanoid OEMs at 100K-unit scale</div>
+                    <div class="biz-margin">70%+ margin</div>
+                </div>
+            </div>
+            <div class="revenue-scenarios animate-in delay-3">
+                <h3>Year 5 Revenue Scenarios</h3>
+                <div class="scenario-bars">
+                    <div class="scenario">
+                        <span class="scenario-label">Base (no humanoid win)</span>
+                        <div class="scenario-bar" style="--width: 30%"><span>~$10M ARR</span></div>
+                    </div>
+                    <div class="scenario">
+                        <span class="scenario-label">+ 1 humanoid design win</span>
+                        <div class="scenario-bar" style="--width: 65%"><span>~$25M ARR</span></div>
+                    </div>
+                    <div class="scenario">
+                        <span class="scenario-label">+ multiple OEM platforms</span>
+                        <div class="scenario-bar" style="--width: 100%"><span>~$40M ARR</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 11: Traction / First Project -->
+        <section class="slide slide-traction" id="slide-11">
+            <div class="slide-label">TRACTION</div>
+            <h2 class="slide-heading">First project: <span class="highlight-cyan">complete</span></h2>
+            <div class="traction-grid">
+                <div class="traction-card animate-in">
+                    <div class="traction-icon">✅</div>
+                    <h3>MVP Built & Demonstrated</h3>
+                    <p>SNN-driven prototype on hobbyist hardware demonstrating all three defining demos</p>
+                </div>
+                <div class="traction-card animate-in delay-1">
+                    <div class="traction-icon">🎬</div>
+                    <h3>The Three Demos</h3>
+                    <ul>
+                        <li><strong>The Flinch:</strong> Hand lunges → arm freezes instantly</li>
+                        <li><strong>The Discrimination:</strong> Benign motion → no false trip</li>
+                        <li><strong>The Nap:</strong> GPU sleeps → wakes on relevant motion</li>
+                    </ul>
+                </div>
+                <div class="traction-card animate-in delay-2">
+                    <div class="traction-icon">📊</div>
+                    <h3>Measured Results</h3>
+                    <ul>
+                        <li>Sub-millisecond sensor-to-signal latency</li>
+                        <li>SNN discrimination working end-to-end</li>
+                        <li>Power-meter-verified standby mode</li>
+                        <li>False-positive characterization begun</li>
+                    </ul>
+                </div>
+                <div class="traction-card animate-in delay-3">
+                    <div class="traction-icon">🗺️</div>
+                    <h3>What's Next (M1)</h3>
+                    <ul>
+                        <li>Real arm at real speeds (1–2 m/s)</li>
+                        <li>Dual-channel safety MCU integration</li>
+                        <li>Speck neuromorphic silicon port</li>
+                        <li>Published benchmark + open dataset</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 12: Go-to-Market -->
+        <section class="slide slide-gtm" id="slide-12">
+            <div class="slide-label">GO-TO-MARKET</div>
+            <h2 class="slide-heading">Benchmark → DevKit → NRE → Design Wins</h2>
+            <div class="gtm-timeline">
+                <div class="gtm-phase animate-in">
+                    <div class="gtm-phase-label">Phase 0</div>
+                    <h3>Authority</h3>
+                    <p>Published benchmark + open datasets. Build-log + community. The devkit waitlist writes itself.</p>
+                    <div class="gtm-badge">Now → M6</div>
+                </div>
+                <div class="gtm-connector animate-in delay-1"></div>
+                <div class="gtm-phase animate-in delay-1">
+                    <div class="gtm-phase-label">Phase 1</div>
+                    <h3>DevKit Revenue</h3>
+                    <p>300 devkits × $5K = $1.5M cumulative. Labs, defense primes, OEM R&D.</p>
+                    <div class="gtm-badge">M6 → M18</div>
+                </div>
+                <div class="gtm-connector animate-in delay-2"></div>
+                <div class="gtm-phase animate-in delay-2">
+                    <div class="gtm-phase-label">Phase 2</div>
+                    <h3>NRE Bridge</h3>
+                    <p>Defense/industrial engineering contracts. $150–500K each. The BrainChip–Parsons pattern.</p>
+                    <div class="gtm-badge">M12 → M24</div>
+                </div>
+                <div class="gtm-connector animate-in delay-3"></div>
+                <div class="gtm-phase animate-in delay-3">
+                    <div class="gtm-phase-label">Phase 3</div>
+                    <h3>Design Wins</h3>
+                    <p>Certified module in OEM platforms. $400–900 ASP. Annuity revenue once certified in.</p>
+                    <div class="gtm-badge">M24+</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 13: Financing -->
+        <section class="slide slide-financing" id="slide-13">
+            <div class="slide-label">FINANCING PLAN</div>
+            <h2 class="slide-heading">Staged raises — priced by <span class="highlight-cyan">evidence, not faith</span></h2>
+            <div class="financing-stages">
+                <div class="fin-stage fin-current animate-in">
+                    <div class="fin-stage-marker">✓</div>
+                    <h3>M0–M1: Founder-funded</h3>
+                    <div class="fin-amount">&lt;$25K + grants</div>
+                    <p>MVP + prototype. Augmented by SBIR application + university resources.</p>
+                    <div class="fin-gate">Gate: 3 demos + benchmark + 10 discovery calls</div>
+                </div>
+                <div class="fin-stage animate-in delay-1">
+                    <div class="fin-stage-marker">→</div>
+                    <h3>Pre-seed (M2)</h3>
+                    <div class="fin-amount">$0.75–1.5M</div>
+                    <p>DevKit GA · NRE delivery capacity · Notified-body concept assessment · First hires</p>
+                    <div class="fin-gate">Gate: Published benchmark + first revenue/LOIs</div>
+                </div>
+                <div class="fin-stage animate-in delay-2">
+                    <div class="fin-stage-marker"></div>
+                    <h3>Seed</h3>
+                    <div class="fin-amount">$4–6M</div>
+                    <p>Certification campaign ($0.5–1.2M) · v2 module DFM · Safety-lead hire · Pilot fleet</p>
+                    <div class="fin-gate">Gate: ≥$750K revenue + pilot economics</div>
+                </div>
+                <div class="fin-stage animate-in delay-3">
+                    <div class="fin-stage-marker"></div>
+                    <h3>Series A</h3>
+                    <div class="fin-amount">$15–25M</div>
+                    <p>Production scale-up · Channel build-out · Tier-3 licensing team</p>
+                    <div class="fin-gate">Gate: Certificate + 2 design-ins</div>
+                </div>
+            </div>
+            <div class="fin-comps animate-in delay-4">
+                <p>📊 <strong>Category comparables:</strong> SynSense $27.7M · BrainChip $25M · Innatera ~$21M+EIC · Opteran $12M A</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 14: The Ask / Close -->
+        <section class="slide slide-close" id="slide-14">
+            <div class="slide-bg-pattern"></div>
+            <div class="close-content">
+                <div class="close-logo animate-in">⚡</div>
+                <h2 class="slide-heading animate-in delay-1">
+                    <span class="title-accent">Reflex</span>Edge
+                </h2>
+                <p class="close-oneliner animate-in delay-2">Robots are getting big, slow brains — but no brainstem.<br>We build the brainstem: <strong>sub-ms reflexes at milliwatts, certifiable safety, drop-in hardware.</strong></p>
+                <div class="close-why-now animate-in delay-3">
+                    <h3>Why Now</h3>
+                    <div class="why-now-grid">
+                        <div class="why-item">📷 Event sensors are commodity-purchasable (Raspberry Pi kit)</div>
+                        <div class="why-item">🧠 Neuromorphic SoCs shipping (Speck, Pulsar, Akida 2)</div>
+                        <div class="why-item">📋 ISO 10218:2025 in force — functional safety now explicit</div>
+                        <div class="why-item">🇪🇺 EU Machinery Regulation lands Jan 2027</div>
+                        <div class="why-item">🤖 Humanoid shipments ramping — every unit needs this</div>
+                    </div>
+                </div>
+                <div class="close-founders animate-in delay-4">
+                    <div class="founder-card">
+                        <div class="founder-avatar">AB</div>
+                        <h3>Ajay Bodla</h3>
+                        <p>Co-founder</p>
+                    </div>
+                    <div class="founder-card">
+                        <div class="founder-avatar">SS</div>
+                        <h3>Sahil Sandasani</h3>
+                        <p>Co-founder</p>
+                    </div>
+                </div>
+                <div class="close-contact animate-in delay-4">
+                    <p class="close-tagline">Your robot has a cortex. We sell the brainstem.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Keyboard hint -->
+    <div class="keyboard-hint" id="keyboardHint">
+        Use ← → arrow keys or click to navigate
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
